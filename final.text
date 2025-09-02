@@ -1,0 +1,227 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aanya • Portfolio</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent: #ff6b6b;
+      --accent2: #7c5cff;
+      --glass: rgba(255,255,255,0.06);
+      --glass-strong: rgba(255,255,255,0.10);
+      --text: #e6eef8;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Poppins',sans-serif;
+      background: linear-gradient(135deg,#071A52 0%, #291E6A 40%, #7C5CFF 100%);
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    /* ---------- NAVBAR ---------- */
+    header {
+      position: fixed; top:0; left:0; right:0;
+      height:72px; display:flex; align-items:center; justify-content:space-between;
+      padding:12px 28px;
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+      z-index:1000;
+    }
+    .brand{display:flex;align-items:center;gap:12px;}
+    .brand .logo{width:44px;height:44px;border-radius:10px;
+      background: linear-gradient(135deg,var(--accent),var(--accent2));
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#0b0b0b;
+    }
+    nav ul{display:flex;gap:18px;list-style:none;}
+    nav a{color:var(--text);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:500;}
+    nav a:hover{background:rgba(255,255,255,0.05);}
+    .menu-toggle{display:none;background:none;border:0;color:var(--text);font-size:22px;}
+
+    main{padding-top:92px;}
+    section{padding:64px 6%;min-height:calc(100vh - 92px);display:flex;align-items:center;justify-content:center;scroll-margin-top:92px;}
+
+    /* HOME */
+    #home{text-align:center;}
+    .hero{max-width:980px;display:flex;flex-wrap:wrap;gap:34px;align-items:center;justify-content:center;}
+    .hero-left{flex:1;min-width:280px;text-align:left;}
+    .greeting{font-size:28px;font-weight:600;color:#fff;}
+    .big-title{font-size:40px;font-weight:800;background:linear-gradient(90deg,#fff,#f0f7ff);-webkit-background-clip:text;color:transparent;}
+    .hero-p{margin-top:12px;color:#dbe7ff;max-width:520px;}
+    .hero-photo{width:220px;height:220px;border-radius:20px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.5);}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;}
+
+    .btn-primary{display:inline-block;margin-top:16px;padding:10px 18px;border-radius:999px;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));color:#080808;font-weight:700;text-decoration:none;}
+
+    /* ABOUT */
+    .about-card{max-width:1100px;display:flex;flex-wrap:wrap;gap:28px;padding:28px;
+      background:rgba(255,255,255,0.04);border-radius:18px;}
+    .about-photo{flex:0 1 300px;border-radius:14px;overflow:hidden;}
+    .about-photo img{width:100%;height:100%;object-fit:cover;}
+    .about-content{flex:1;min-width:280px;}
+    .about-content h2{font-size:26px;color:#fff;margin-bottom:8px;}
+    .about-content p{color:#cfe0ff;margin-bottom:10px;}
+    .about-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+    .badge{padding:6px 12px;background:rgba(255,255,255,0.08);border-radius:999px;}
+
+    /* SKILLS */
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;max-width:1000px;}
+    .skill-pill{background:var(--glass);padding:12px;border-radius:12px;text-align:center;}
+
+    /* PROJECTS */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:1100px;}
+    .project{border-radius:12px;overflow:hidden;background:rgba(255,255,255,0.05);}
+    .project img{width:100%;height:160px;object-fit:cover;}
+    .p-body{padding:14px;}
+    .p-actions{padding:12px;text-align:right;}
+    .p-actions a{background:#ffd66b;color:#080808;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;}
+
+    /* CONTACT */
+    .contact-card{max-width:720px;padding:18px;background:var(--glass-strong);border-radius:12px;width:100%;}
+    .contact-card label{display:block;margin-top:10px;font-weight:600;}
+    .contact-card input,.contact-card textarea{width:100%;padding:10px;border:none;border-radius:8px;margin-top:6px;background:rgba(255,255,255,0.05);color:var(--text);}
+    .contact-card button{margin-top:12px;padding:10px 14px;border-radius:10px;border:none;font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#080808;cursor:pointer;}
+
+    footer{padding:20px;text-align:center;color:#ccc;}
+
+    @media(max-width:900px){
+      nav ul{display:none;}
+      .menu-toggle{display:inline-block;}
+      .hero-left{text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">A</div>
+    <h1>Aanya</h1>
+  </div>
+  <nav>
+    <button class="menu-toggle" id="menuBtn">☰</button>
+    <ul id="navList">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="greeting">Hello, I’m</div>
+        <div class="big-title">Aanya — Final Year Student Pursuing B.Tech CS @ NIET</div>
+        <p class="hero-p">I build interactive web experiences and explore machine learning. Currently finishing my B.Tech in Computer Science & Engineering and looking for internships and projects to grow.</p>
+        <a class="btn-primary" href="#contact">Let’s Connect</a>
+      </div>
+      <div class="hero-photo">
+        <img src="gungun.jpg" alt="Aanya" onerror="this.src='https://source.unsplash.com/400x400/?portrait'">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-card">
+      <div class="about-photo">
+        <img src="gungun.jpg" alt="Aanya" onerror="this.src='https://source.unsplash.com/600x600/?person'">
+      </div>
+      <div class="about-content">
+        <h2>About Me</h2>
+        <p>I’m Aanya, a final-year B.Tech student in Computer Science & Engineering at NIET. I enjoy building web apps, exploring ML/AI, and solving real-world problems with code.</p>
+        <p>I’ve worked on projects with HTML, CSS, JavaScript, Java, and Python. I’m actively improving full-stack and ML skills.</p>
+        <div class="about-badges">
+          <span class="badge">🎓 Final Year @ NIET</span>
+          <span class="badge">💻 Web Dev</span>
+          <span class="badge">🤖 ML & AI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="skills-grid">
+      <div class="skill-pill">HTML • 95%</div>
+      <div class="skill-pill">CSS • 90%</div>
+      <div class="skill-pill">JavaScript • 80%</div>
+      <div class="skill-pill">Java • 75%</div>
+      <div class="skill-pill">Python • 70%</div>
+      <div class="skill-pill">SQL • 70%</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="projects-grid">
+      <article class="project">
+        <img src="https://source.unsplash.com/800x600/?books" alt="Bookstore">
+        <div class="p-body">
+          <h3>Virtual Bookstore</h3>
+          <p>A demo bookstore with search & cart features.</p>
+        </div>
+        <div class="p-actions">
+          <a href="#">View Code</a>
+        </div>
+      </article>
+      <article class="project">
+        <img src="https://source.unsplash.com/800x600/?healthcare" alt="Medical">
+        <div class="p-body">
+          <h3>Medical Report Simplifier</h3>
+          <p>Simplifies medical reports into easy language.</p>
+        </div>
+        <div class="p-actions">
+          <a href="#">View Code</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-card">
+      <form action="https://formspree.io/f/xeolodkd" method="POST">
+        <label>Name</label>
+        <input type="text" name="name">
+        <label>Email</label>
+        <input type="email" name="email" required>
+        <label>Message</label>
+        <textarea name="message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Aanya — Built with ❤️</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const menuBtn = document.getElementById('menuBtn');
+  const navList = document.getElementById('navList');
+  menuBtn.addEventListener('click', ()=>{
+    navList.style.display = navList.style.display==='flex'?'none':'flex';
+    navList.style.flexDirection='column';
+  });
+</script>
+
+</body>
+</html>
